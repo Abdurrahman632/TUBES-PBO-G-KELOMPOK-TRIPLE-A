@@ -1,0 +1,151 @@
+/* Gaya Umum */
+.root {
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-background-color: #f4f4f4; /* Latar belakang abu muda */
+}
+
+/* --- SIDEBAR --- */
+.sidebar-pane {
+    -fx-background-color: #4A90E2; /* Biru Sidebar */
+    -fx-pref-width: 250px;
+    -fx-alignment: top_center;
+    -fx-spacing: 20px;
+    -fx-padding: 40px 10px 10px 10px;
+    -fx-text-fill: white;
+}
+
+.sidebar-role-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.sidebar-menu-item {
+    -fx-background-color: transparent;
+    -fx-padding: 15px 20px;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-alignment: center_left;
+    -fx-pref-width: 220px;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+
+.sidebar-menu-item:hover {
+    -fx-background-color: #5DADE2;
+}
+
+.sidebar-menu-item-active {
+    -fx-background-color: #6A5ACD; /* Ungu saat aktif */
+}
+
+/* --- KONTEN UTAMA --- */
+.main-content-area {
+    -fx-padding: 40px;
+}
+
+.welcome-text {
+    -fx-font-size: 32px;
+    -fx-font-style: italic;
+    -fx-font-weight: 300;
+}
+
+/* --- DASHBOARD WIDGETS (BARU) --- */
+.dashboard-card {
+    -fx-background-color: white;
+    -fx-background-radius: 15;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 5);
+    -fx-padding: 20;
+    -fx-min-width: 200;
+}
+
+.card-title {
+    -fx-font-size: 14px;
+    -fx-text-fill: #7f8c8d;
+    -fx-font-weight: bold;
+}
+
+.card-value {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+/* Warna Aksen Kartu */
+.card-blue { -fx-border-color: transparent transparent transparent #4A90E2; -fx-border-width: 0 0 0 5; }
+.card-green { -fx-border-color: transparent transparent transparent #2ecc71; -fx-border-width: 0 0 0 5; }
+.card-orange { -fx-border-color: transparent transparent transparent #e67e22; -fx-border-width: 0 0 0 5; }
+.card-purple { -fx-border-color: transparent transparent transparent #9b59b6; -fx-border-width: 0 0 0 5; }
+
+/* Status Box */
+.status-box {
+    -fx-background-color: #dff9fb;
+    -fx-background-radius: 10;
+    -fx-padding: 15;
+    -fx-border-color: #badc58;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+}
+
+/* --- TOMBOL --- */
+.detail-order-button {
+    -fx-background-color: #6A5ACD;
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-pref-width: 300px;
+    -fx-pref-height: 50px;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+
+/* Tombol PDF Merah (BARU) */
+.pdf-button {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+    -fx-pref-height: 50px;
+    -fx-pref-width: 200px;
+}
+.pdf-button:hover {
+    -fx-background-color: #c0392b;
+}
+
+/* Form Styles */
+.form-title { -fx-font-size: 20px; -fx-font-weight: bold; -fx-padding: 0 0 10px 0; }
+.form-input-label { -fx-font-size: 14px; -fx-font-weight: bold; }
+.form-section-title { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #4A90E2; -fx-border-width: 0 0 2px 0; -fx-border-color: #4A90E2; -fx-padding: 5px 0; }
+.order-input-field { -fx-pref-height: 35px; -fx-background-radius: 5; -fx-border-color: #cccccc; -fx-border-radius: 5; -fx-padding: 0 10px; }
+.perkiraan-total { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #6A5ACD; }
+.qty-button-plus { -fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; }
+.qty-button-minus { -fx-background-color: #F44336; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; }
+
+/* Table Styles */
+.table-view .table-cell { -fx-text-fill: black; -fx-alignment: CENTER_LEFT; }
+.table-view .table-row-cell:selected .table-cell { -fx-text-fill: white; }
+.table-view .column-header-background { -fx-background-color: #6A5ACD; }
+.table-view .column-header .label { -fx-text-fill: white; -fx-font-weight: bold; }
+
+/* Login Styles */
+.login-root { -fx-background-color: #A9D0F5; -fx-alignment: center; }
+.login-form-container { -fx-background-color: white; -fx-background-radius: 15; -fx-padding: 40px; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 10, 0, 0, 5); }
+.login-input { -fx-pref-width: 300px; -fx-pref-height: 40px; -fx-background-radius: 8; -fx-border-color: #cccccc; -fx-border-radius: 8; }
+.login-button { -fx-background-color: #6A5ACD; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-pref-width: 300px; -fx-pref-height: 45px; -fx-background-radius: 8; -fx-cursor: hand; }
+
+/* --- TOMBOL EXPORT (ADMIN) --- */
+.export-button {
+    -fx-background-color: #27ae60; /* Hijau Emerald */
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-pref-height: 40px;
+    -fx-padding: 0 20px;
+}
+.export-button:hover {
+    -fx-background-color: #2ecc71; /* Hijau lebih terang */
+}

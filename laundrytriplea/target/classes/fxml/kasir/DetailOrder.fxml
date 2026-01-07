@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" stylesheets="@/css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.laundrytriplea.controllers.kasir.DetailOrderController">
+   <left>
+      <VBox fx:id="sidebar" styleClass="sidebar-pane" BorderPane.alignment="CENTER">
+         <children>
+             <ImageView fitHeight="180.0" fitWidth="180.0" pickOnBounds="true" preserveRatio="true">
+               <image><Image url="img/user.png" /></image>
+            </ImageView>
+            <Label styleClass="sidebar-role-title" text="KASIR">
+               <VBox.margin><Insets bottom="20.0" /></VBox.margin>
+            </Label>
+            <Button onAction="#showDashboard" styleClass="sidebar-menu-item" text="Dashboard">
+                <graphic><ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@../../img/home_icon.png" /></image></ImageView></graphic>
+            </Button>
+            
+            <Button fx:id="orderButton" styleClass="sidebar-menu-item, sidebar-menu-item-active" text="Order">
+                <graphic><ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@../../img/order_icon.png" /></image></ImageView></graphic>
+            </Button>
+            
+            <Region VBox.vgrow="ALWAYS" />
+            
+            <Button fx:id="logoutButton" onAction="#handleLogout" styleClass="sidebar-menu-item" text="Log Out" style="-fx-text-fill: #ffcccc;">
+               <graphic>
+                  <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true" opacity="0"><image><Image url="@../../img/home_icon.png" /></image></ImageView>
+               </graphic>
+            </Button>
+         </children>
+      </VBox>
+   </left>
+   <center>
+      <VBox alignment="TOP_LEFT" styleClass="main-content-area" BorderPane.alignment="CENTER">
+         <children>
+             <HBox alignment="CENTER_LEFT" spacing="15.0">
+               <children>
+                  <Button onAction="#handleBack" text="&lt; Kembali" />
+                   <Label styleClass="form-title" text="Detail Item &amp; Layanan" />
+               </children>
+            </HBox>
+            
+            <Label fx:id="infoLabel" text="Loading..." />
+            
+            <ScrollPane fitToWidth="true" prefHeight="300.0" VBox.vgrow="ALWAYS">
+               <content>
+                  <VBox fx:id="detailSepatuContainer" spacing="10.0" style="-fx-background-color: white; -fx-padding: 10px;" />
+               </content>
+               <VBox.margin><Insets top="10.0" /></VBox.margin>
+            </ScrollPane>
+            
+            <HBox alignment="TOP_LEFT" spacing="30.0">
+               <VBox.margin><Insets top="20.0" /></VBox.margin>
+               <children>
+                  <VBox spacing="5.0">
+                     <Label styleClass="form-input-label" text="Pilih Layanan" />
+                     <ComboBox fx:id="layananBox" prefWidth="200.0" promptText="-- Pilih --" styleClass="order-input-field" />
+                  </VBox>
+                  <VBox spacing="5.0">
+                      <Label fx:id="tglMasukLabel" text="Tgl Masuk: -" style="-fx-font-weight: bold;" />
+                      <Label fx:id="tglSelesaiLabel" text="Estimasi Selesai: -" style="-fx-font-weight: bold; -fx-text-fill: #4A90E2;" />
+                  </VBox>
+                  <Label fx:id="totalFinalLabel" styleClass="perkiraan-total" text="TOTAL: Rp 0" />
+               </children>
+            </HBox>
+            
+            <HBox spacing="15.0">
+               <VBox.margin><Insets top="20.0" /></VBox.margin>
+               <children>
+                  <Button fx:id="btnBuatNota" onAction="#handleFinalizeOrder" styleClass="detail-order-button" text="BUAT NOTA" />
+                  <Button fx:id="btnSimpanPDF" onAction="#handleSavePDF" styleClass="pdf-button" text="SIMPAN PDF" visible="false" />
+               </children>
+            </HBox>
+            
+            <Label fx:id="errorLabel" text="" textFill="RED" />
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

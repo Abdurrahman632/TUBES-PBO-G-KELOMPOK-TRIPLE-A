@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1000.0" stylesheets="@/css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.laundrytriplea.controllers.admin.ManagementController">
+   <left>
+      <VBox fx:id="sidebar" styleClass="sidebar-pane" BorderPane.alignment="CENTER">
+         <children>
+            <ImageView fitHeight="180.0" fitWidth="180.0" pickOnBounds="true" preserveRatio="true">
+               <image><Image url="img/user.png" /></image>
+            </ImageView>
+            <Label styleClass="sidebar-role-title" text="ADMIN">
+               <VBox.margin><Insets bottom="20.0" /></VBox.margin>
+            </Label>
+            
+            <Button fx:id="dashboardButton" onAction="#showDashboard" styleClass="sidebar-menu-item" text="Dashboard">
+               <graphic>
+                  <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@../../img/home_icon.png" /></image></ImageView>
+               </graphic>
+            </Button>
+            
+            <Button fx:id="manajemenButton" onAction="#showManajemen" styleClass="sidebar-menu-item, sidebar-menu-item-active" text="Manajemen">
+               <graphic>
+                  <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@../../img/manage_icon.png" /></image></ImageView>
+               </graphic>
+            </Button>
+            
+            <Region VBox.vgrow="ALWAYS" />
+            
+            <Button fx:id="logoutButton" onAction="#handleLogout" styleClass="sidebar-menu-item" text="Log Out" style="-fx-text-fill: #ffcccc;">
+               <graphic>
+                  <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true" opacity="0"><image><Image url="@../../img/home_icon.png" /></image></ImageView>
+               </graphic>
+            </Button>
+         </children>
+      </VBox>
+   </left>
+   <center>
+      <VBox alignment="TOP_LEFT" styleClass="main-content-area" BorderPane.alignment="CENTER">
+         <children>
+            <Label styleClass="form-title" text="Laporan Detail Pesanan" />
+            
+            <HBox alignment="CENTER_LEFT" spacing="20.0">
+               <children>
+                  <VBox styleClass="revenue-card">
+                     <children>
+                        <Label styleClass="revenue-label" text="TOTAL OMZET BERSIH" />
+                        <Label fx:id="totalRevenueLabel" styleClass="revenue-value" text="Rp 0" />
+                     </children>
+                  </VBox>
+                  
+                  <Region HBox.hgrow="ALWAYS" />
+                  
+                  <Button fx:id="btnExportPDF" onAction="#handleExportPDF" styleClass="export-button" text="Simpan Laporan PDF">
+                      <graphic>
+                          </graphic>
+                  </Button>
+               </children>
+               <VBox.margin><Insets top="20.0" bottom="20.0" /></VBox.margin>
+            </HBox>
+
+            <TableView fx:id="transactionTable" VBox.vgrow="ALWAYS">
+              <columns>
+                <TableColumn fx:id="idOrderCol" prefWidth="40.0" text="ID" />
+                <TableColumn fx:id="pelangganCol" prefWidth="100.0" text="Pelanggan" />
+                <TableColumn fx:id="noTelpCol" prefWidth="100.0" text="No. Telp" />
+                <TableColumn fx:id="layananCol" prefWidth="80.0" text="Layanan" />
+                <TableColumn fx:id="tglMasukCol" prefWidth="90.0" text="Tgl Masuk" />
+                <TableColumn fx:id="tglSelesaiCol" prefWidth="90.0" text="Tgl Selesai" />
+                <TableColumn fx:id="qtyCol" prefWidth="40.0" text="Qty" />
+                <TableColumn fx:id="rincianCol" prefWidth="250.0" text="Detail Sepatu" />
+                <TableColumn fx:id="totalBiayaCol" prefWidth="90.0" text="Total" />
+                <TableColumn fx:id="metodePembayaranCol" prefWidth="80.0" text="Bayar" />
+                <TableColumn fx:id="kasirCol" prefWidth="70.0" text="Kasir" />
+              </columns>
+            </TableView>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>
